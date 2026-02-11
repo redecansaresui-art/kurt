@@ -1,24 +1,24 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit
 
 app = Flask(__name__)
 socketio = SocketIO(app, cors_allowed_origins="*")
 
-
-
-@app.route("/")
-def landing():
+@app.route("/", methods=["GET"])
+def home():
     return render_template("landing.html")
 
-@app.route("/api/sensor-data", methods=["POST"])
+
+@app.route("/receive-data", methods=["POST"])
 def receive_data():
-    data = {
-        "temperature": 26.5,
-        "humidity": 60.2
+    data_received = request.get_json()
+    print(data_received)
+    socketio.emit("sensor_update", data_received)
+
+    return {
+        "message": "Data had been received"
     }
 
-    socketio.emit("sensor_update", data)
-    return {"status": "ok"}
 
 if __name__ == "__main__":
-    socketio.run(app, host="0.0.0.0", port=5000)
+    socketio.run(app, port=5000)

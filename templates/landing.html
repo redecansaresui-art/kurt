@@ -1,31 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
+    <h1 id="the_title">Hello this is my SIA project</h1>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io("http://127.0.0.1:5000");
+        socket.on("sensor_update", data =>{
+            let hhh = document.getElementById("the_title");
+            hhh.innerText = data.distance;
+        });
+
+
+    </script>
     
-
-<h1>Hello there my friends!</h1>
-<p id="dyna">Interchangeable</p>
-
-
-<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
-<script>
-  const socket = io("http://localhost:5000");
-
-  socket.on("sensor_update", data => {
-    console.log("Live data:", data);
-    let dyn = document.getElementById("dyna");
-    dyn.innerHTML = "hey";
-  });
-</script>
-
-
-
-
-
+    
 </body>
 </html>
